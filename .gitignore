@@ -1,0 +1,35 @@
+# Данные
+data/raw/
+*.csv
+!data/.gitkeep
+
+# Окружение
+.env
+*.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# Виртуальные окружения
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Артефакты сборки
+build/
+dist/
+*.egg-info/
+
+# Streamlit
+.streamlit/secrets.toml

@@ -1,0 +1,119 @@
+{
+  "n_train": 26074,
+  "n_test": 6519,
+  "class_balance_train": 0.527958886246836,
+  "roc_auc": 0.9140638676072611,
+  "pr_auc": 0.9367190198670272,
+  "f1": 0.8316710142703698,
+  "confusion_matrix": [
+    [
+      2712,
+      365
+    ],
+    [
+      732,
+      2710
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.7874564459930313,
+      "recall": 0.8813779655508612,
+      "f1-score": 0.831774267750345,
+      "support": 3077.0
+    },
+    "1": {
+      "precision": 0.8813008130081301,
+      "recall": 0.7873329459616502,
+      "f1-score": 0.8316710142703698,
+      "support": 3442.0
+    },
+    "accuracy": 0.83172265684921,
+    "macro avg": {
+      "precision": 0.8343786295005807,
+      "recall": 0.8343554557562557,
+      "f1-score": 0.8317226410103574,
+      "support": 6519.0
+    },
+    "weighted avg": {
+      "precision": 0.8370058111205003,
+      "recall": 0.83172265684921,
+      "f1-score": 0.8317197504197614,
+      "support": 6519.0
+    }
+  },
+  "features": [
+    "gender",
+    "imd_band_num",
+    "age_band_num",
+    "num_of_prev_attempts",
+    "studied_credits",
+    "disability",
+    "highest_education",
+    "code_module",
+    "code_presentation",
+    "module_presentation_length",
+    "date_registration",
+    "n_assessments",
+    "mean_score",
+    "min_score",
+    "n_zero_scores",
+    "n_late",
+    "total_clicks",
+    "active_days",
+    "first_click_day",
+    "last_click_day"
+  ],
+  "categorical": [
+    "gender",
+    "disability",
+    "highest_education",
+    "code_module",
+    "code_presentation"
+  ],
+  "precision_at_50": 1.0,
+  "precision_at_100": 1.0,
+  "precision_at_500": 1.0,
+  "top_features": [
+    {
+      "feature": "last_click_day",
+      "importance": 1.385991264741684
+    },
+    {
+      "feature": "mean_score",
+      "importance": 0.98938462052396
+    },
+    {
+      "feature": "n_assessments",
+      "importance": 0.6612371707732243
+    },
+    {
+      "feature": "code_module",
+      "importance": 0.42753968813843235
+    },
+    {
+      "feature": "highest_education",
+      "importance": 0.16313342419312055
+    },
+    {
+      "feature": "n_late",
+      "importance": 0.16063724924280556
+    },
+    {
+      "feature": "active_days",
+      "importance": 0.13090814652733537
+    },
+    {
+      "feature": "min_score",
+      "importance": 0.08558482697149301
+    },
+    {
+      "feature": "imd_band_num",
+      "importance": 0.0817135340826973
+    },
+    {
+      "feature": "studied_credits",
+      "importance": 0.06708205529370241
+    }
+  ]
+}

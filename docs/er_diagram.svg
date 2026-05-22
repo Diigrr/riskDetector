@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="-apple-system, system-ui, sans-serif">
+  <style>
+    .table-bg { fill: #FFFFFF; stroke: #1E2A38; stroke-width: 2; }
+    .table-header { fill: #1f77b4; }
+    .table-title { fill: #FFFFFF; font-weight: 700; font-size: 13px; }
+    .pk { font-weight: 700; fill: #b8001f; font-size: 11px; }
+    .fk { font-weight: 600; fill: #1f77b4; font-size: 11px; }
+    .col { font-size: 11px; fill: #1E2A38; }
+    .relation { stroke: #888; stroke-width: 1.5; fill: none; }
+    .cardinality { font-size: 11px; fill: #555; font-weight: 600; }
+    .legend { font-size: 11px; fill: #1E2A38; }
+    .legend-title { font-size: 13px; fill: #1E2A38; font-weight: 700; }
+  </style>
+
+  <text x="20" y="28" font-size="20" font-weight="700" fill="#1E2A38">ER-диаграмма: Student Risk Radar (OULAD)</text>
+
+  <!-- courses -->
+  <g>
+    <rect x="40" y="80" width="200" height="80" rx="6" class="table-bg" />
+    <rect x="40" y="80" width="200" height="22" rx="6" class="table-header" />
+    <text x="50" y="96" class="table-title">courses</text>
+    <text x="50" y="120" class="pk">▶ code_module (PK)</text>
+    <text x="50" y="135" class="pk">▶ code_presentation (PK)</text>
+    <text x="50" y="150" class="col">module_presentation_length</text>
+  </g>
+
+  <!-- studentInfo -->
+  <g>
+    <rect x="320" y="80" width="220" height="200" rx="6" class="table-bg" />
+    <rect x="320" y="80" width="220" height="22" rx="6" class="table-header" />
+    <text x="330" y="96" class="table-title">studentInfo</text>
+    <text x="330" y="120" class="pk">▶ id_student (PK)</text>
+    <text x="330" y="135" class="fk">→ code_module (FK)</text>
+    <text x="330" y="150" class="fk">→ code_presentation (FK)</text>
+    <text x="330" y="167" class="col">gender, region, age_band</text>
+    <text x="330" y="182" class="col">highest_education, imd_band</text>
+    <text x="330" y="197" class="col">disability, studied_credits</text>
+    <text x="330" y="212" class="col">num_of_prev_attempts</text>
+    <text x="330" y="227" class="col" font-style="italic">final_result ← целевая</text>
+  </g>
+
+  <!-- studentRegistration -->
+  <g>
+    <rect x="320" y="320" width="220" height="100" rx="6" class="table-bg" />
+    <rect x="320" y="320" width="220" height="22" rx="6" class="table-header" />
+    <text x="330" y="336" class="table-title">studentRegistration</text>
+    <text x="330" y="360" class="fk">→ id_student (FK)</text>
+    <text x="330" y="375" class="fk">→ code_module, code_presentation</text>
+    <text x="330" y="390" class="col">date_registration</text>
+    <text x="330" y="405" class="col">date_unregistration</text>
+  </g>
+
+  <!-- assessments -->
+  <g>
+    <rect x="620" y="80" width="200" height="120" rx="6" class="table-bg" />
+    <rect x="620" y="80" width="200" height="22" rx="6" class="table-header" />
+    <text x="630" y="96" class="table-title">assessments</text>
+    <text x="630" y="120" class="pk">▶ id_assessment (PK)</text>
+    <text x="630" y="135" class="fk">→ code_module, code_presentation</text>
+    <text x="630" y="150" class="col">assessment_type</text>
+    <text x="630" y="165" class="col">date (deadline)</text>
+    <text x="630" y="180" class="col">weight</text>
+  </g>
+
+  <!-- studentAssessment -->
+  <g>
+    <rect x="620" y="240" width="200" height="120" rx="6" class="table-bg" />
+    <rect x="620" y="240" width="200" height="22" rx="6" class="table-header" />
+    <text x="630" y="256" class="table-title">studentAssessment</text>
+    <text x="630" y="280" class="fk">→ id_assessment (FK)</text>
+    <text x="630" y="295" class="fk">→ id_student (FK)</text>
+    <text x="630" y="310" class="col">date_submitted</text>
+    <text x="630" y="325" class="col">is_banked</text>
+    <text x="630" y="340" class="col">score</text>
+  </g>
+
+  <!-- vle -->
+  <g>
+    <rect x="880" y="80" width="200" height="120" rx="6" class="table-bg" />
+    <rect x="880" y="80" width="200" height="22" rx="6" class="table-header" />
+    <text x="890" y="96" class="table-title">vle</text>
+    <text x="890" y="120" class="pk">▶ id_site (PK)</text>
+    <text x="890" y="135" class="fk">→ code_module, code_presentation</text>
+    <text x="890" y="150" class="col">activity_type</text>
+    <text x="890" y="165" class="col">week_from, week_to</text>
+  </g>
+
+  <!-- studentVle -->
+  <g>
+    <rect x="880" y="240" width="200" height="120" rx="6" class="table-bg" />
+    <rect x="880" y="240" width="200" height="22" rx="6" class="table-header" />
+    <text x="890" y="256" class="table-title">studentVle</text>
+    <text x="890" y="280" class="fk">→ id_student (FK)</text>
+    <text x="890" y="295" class="fk">→ id_site (FK)</text>
+    <text x="890" y="310" class="fk">→ code_module, code_presentation</text>
+    <text x="890" y="325" class="col">date (day from start)</text>
+    <text x="890" y="340" class="col">sum_click</text>
+  </g>
+
+  <!-- Витрины -->
+  <g>
+    <rect x="40" y="450" width="280" height="170" rx="6" class="table-bg" stroke-dasharray="4 4" />
+    <rect x="40" y="450" width="280" height="22" rx="6" fill="#2ca02c" />
+    <text x="50" y="466" class="table-title">student_features (витрина ETL)</text>
+    <text x="50" y="490" class="fk">→ id_student, code_module, code_presentation</text>
+    <text x="50" y="505" class="col">+ все признаки из studentInfo</text>
+    <text x="50" y="520" class="col">+ агрегаты по studentAssessment:</text>
+    <text x="60" y="535" class="col">n_assessments, mean_score, min_score,</text>
+    <text x="60" y="550" class="col">n_zero_scores, n_late</text>
+    <text x="50" y="570" class="col">+ агрегаты по studentVle (1/3 курса):</text>
+    <text x="60" y="585" class="col">total_clicks, active_days,</text>
+    <text x="60" y="600" class="col">first_click_day, last_click_day</text>
+    <text x="50" y="615" class="pk">▶ is_at_risk (target)</text>
+  </g>
+
+  <g>
+    <rect x="370" y="450" width="240" height="100" rx="6" class="table-bg" stroke-dasharray="4 4" />
+    <rect x="370" y="450" width="240" height="22" rx="6" fill="#ff7f0e" />
+    <text x="380" y="466" class="table-title">student_predictions</text>
+    <text x="380" y="490" class="fk">→ id_student, code_module, code_presentation</text>
+    <text x="380" y="510" class="col">risk_proba (откалиброванная)</text>
+    <text x="380" y="530" class="col" font-style="italic">Заполняется моделью LightGBM</text>
+  </g>
+
+  <g>
+    <rect x="660" y="450" width="200" height="100" rx="6" class="table-bg" stroke-dasharray="4 4" />
+    <rect x="660" y="450" width="200" height="22" rx="6" fill="#9467bd" />
+    <text x="670" y="466" class="table-title">student_week_clicks</text>
+    <text x="670" y="490" class="fk">→ id_student, code_module, code_presentation</text>
+    <text x="670" y="510" class="col">week, sum_click</text>
+    <text x="670" y="530" class="col" font-style="italic">Агрегат для графика в UI</text>
+  </g>
+
+  <g>
+    <rect x="900" y="450" width="180" height="100" rx="6" class="table-bg" stroke-dasharray="4 4" />
+    <rect x="900" y="450" width="180" height="22" rx="6" fill="#e377c2" />
+    <text x="910" y="466" class="table-title">agent_logs</text>
+    <text x="910" y="490" class="col">ts, role, content</text>
+    <text x="910" y="510" class="col">tool_calls (JSON)</text>
+    <text x="910" y="530" class="col" font-style="italic">Логи LLM-агента</text>
+  </g>
+
+  <!-- Связи -->
+  <line x1="240" y1="120" x2="320" y2="140" class="relation" />
+  <text x="265" y="113" class="cardinality">1:N</text>
+
+  <line x1="240" y1="140" x2="320" y2="370" class="relation" />
+  <line x1="540" y1="180" x2="620" y2="140" class="relation" />
+  <text x="565" y="155" class="cardinality">1:N</text>
+
+  <line x1="540" y1="200" x2="620" y2="295" class="relation" />
+  <text x="565" y="225" class="cardinality">1:N</text>
+
+  <line x1="820" y1="140" x2="880" y2="140" class="relation" />
+  <text x="835" y="130" class="cardinality">1:N</text>
+
+  <line x1="820" y1="300" x2="880" y2="300" class="relation" />
+  <line x1="540" y1="220" x2="880" y2="295" class="relation" stroke-dasharray="3 3" />
+  <text x="700" y="265" class="cardinality" fill="#888">studentVle ← studentInfo</text>
+
+  <line x1="430" y1="280" x2="430" y2="320" class="relation" />
+  <text x="440" y="305" class="cardinality">1:1</text>
+
+  <!-- Стрелки в витрину -->
+  <line x1="320" y1="240" x2="180" y2="450" class="relation" stroke="#2ca02c" stroke-dasharray="5 3" />
+  <line x1="720" y1="360" x2="180" y2="450" class="relation" stroke="#2ca02c" stroke-dasharray="5 3" />
+  <line x1="980" y1="360" x2="180" y2="450" class="relation" stroke="#2ca02c" stroke-dasharray="5 3" />
+  <text x="220" y="430" class="cardinality" fill="#2ca02c">ETL агрегация</text>
+
+  <!-- Легенда -->
+  <g>
+    <text x="40" y="660" class="legend-title">Обозначения:</text>
+    <rect x="40" y="668" width="20" height="14" fill="#1f77b4" />
+    <text x="68" y="680" class="legend">— исходная таблица OULAD</text>
+    <rect x="240" y="668" width="20" height="14" fill="#2ca02c" />
+    <text x="268" y="680" class="legend">— витрина для модели</text>
+    <rect x="420" y="668" width="20" height="14" fill="#ff7f0e" />
+    <text x="448" y="680" class="legend">— предсказания модели</text>
+    <rect x="610" y="668" width="20" height="14" fill="#e377c2" />
+    <text x="638" y="680" class="legend">— системные логи</text>
+    <text x="40" y="700" class="legend"><tspan class="pk">▶ PK</tspan> — первичный ключ; <tspan class="fk">→ FK</tspan> — внешний ключ; пунктир — производные таблицы (создаются ETL/моделью)</text>
+  </g>
+</svg>
