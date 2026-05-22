@@ -38,50 +38,11 @@
 ![ER-диаграмма](docs/er_diagram.png)
 
 ## Быстрый старт
-
-### Локально
-
-```bash
-# 1. Установить зависимости
-pip install -r requirements.txt
-
-# 2. Скачать OULAD (https://analyse.kmi.open.ac.uk/open-dataset)
-#    и распаковать 7 CSV-файлов в data/raw/
-
-# 3. Запустить ETL (создаст data/student_risk.sqlite)
-python etl/load_oulad.py
-
-# 4. Обучить модель (создаст models/*.pkl и таблицу student_predictions)
-python src/train.py
-
-# 5. (Опционально) Сгенерировать графики для отчёта
-python src/make_figures.py
-
-# 6. Положить OpenAI ключ в .env (для AI-помощника)
-cp .env.example .env
-# и отредактировать .env, вписав ключ
-
-# 7. Запустить Streamlit
-streamlit run app/main.py
-```
-
-Откройте http://localhost:8501
+Перейдите по ссылке для запуска приложения https://riskdetector-gy5gr8pbsnjsctnkc8lfyw.streamlit.app/
 
 > **Локально без OpenAI ключа** — К сожалению, ключ я получить не смогла, поэтому приложение работает без него в демо версии, в будущем можно его добавить.
 > На странице AI-помощник появится подсказка про ключ + возможность вызывать инструменты напрямую.
 
-## Деплой на Streamlit Cloud
-
-1. Запушьте репозиторий на GitHub (можно публичный).
-2. Зайдите на [share.streamlit.io](https://share.streamlit.io), залогиньтесь через GitHub.
-3. **New app** → выберите репозиторий → **Main file path**: `app/main.py`.
-4. В **Advanced settings** → **Secrets** добавьте:
-   ```toml
-   OPENAI_API_KEY = "sk-..."
-   ```
-5. Deploy. Через 1–2 минуты получите публичный URL.
-
-> ⚠️ **Важно**: Streamlit Cloud не запускает ETL автоматически. Закоммитьте `data/student_risk.sqlite` и `models/*.pkl` в репозиторий, чтобы приложение запустилось сразу. Если SQLite получился >100 MB — используйте Git LFS или сократите выборку.
 
 ## Данные
 
